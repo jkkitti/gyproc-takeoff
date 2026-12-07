@@ -70,6 +70,10 @@ h1{font-family:var(--f-display);font-weight:700;font-size:1.75rem;line-height:1.
 .tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .tools .grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .btn{font:600 .9rem var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 12px}
+.phead h2{margin:0}
+.btn.clr{font-size:.85rem;padding:6px 12px;min-height:36px;color:var(--muted)}
+.btn.clr[data-arm]{border-color:var(--warn);color:var(--warn)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .tools .inp{width:110px}
 .toast{font-size:.85rem;color:var(--accent);min-height:1.2em}
@@ -100,29 +104,122 @@ tfoot td{background:var(--sunk);font-weight:600;border-top:1px solid var(--line)
 
 @media (max-width:900px){.top{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
+  /* phone: compact item cards — name + total, product, then qty / order / price / discount in one row */
   .tablebox{border:0;background:transparent;overflow:visible}
-  table,tbody,tfoot{display:block}
-  thead{display:none}
-  tbody tr{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
-  tbody td{border:0;padding:0;min-width:0}
-  td.c-on{grid-row:1;grid-column:1;align-self:center}
-  td.c-item{grid-row:1;grid-column:2/4}
-  td.c-sel{grid-column:1/4}
-  td.c-sel select{min-width:0}
-  td[data-l]{display:flex;flex-direction:column;gap:2px;text-align:left}
-  td[data-l]::before{content:attr(data-l);font-size:.74rem;color:var(--muted)}
-  td.n{text-align:left}
-  td.c-q{grid-column:1/3}
-  td.c-o{grid-column:3}
-  td.c-pr{grid-column:1/2}
-  td.c-d{grid-column:2/3}
-  td.c-t{grid-column:3}
-  td.c-per{display:none}
-  tfoot tr{display:flex;justify-content:space-between;background:var(--sunk);border-radius:var(--r);padding:12px}
-  tfoot td{border:0;padding:0;background:transparent}
-  tfoot td.hide-m{display:none}
+  .tablebox table,.tablebox tbody,.tablebox tfoot{display:block}
+  .tablebox thead{display:none}
+  .tablebox tbody tr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,.75fr);
+    grid-template-areas:"item item tot tot" "sel sel sel sel" "q o pr d";gap:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:8px}
+  .tablebox tbody td{border:0;padding:0;min-width:0}
+  .tablebox td.c-on{position:absolute;left:4px;top:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  .tablebox td.c-on input{width:22px;height:22px}
+  .tablebox td.c-item{grid-area:item;padding-left:34px;min-height:32px}
+  .tablebox td.c-item .item{white-space:normal;font-size:.98rem}
+  .tablebox td.c-t{grid-area:tot;text-align:right;align-self:start}
+  .tablebox td.c-t::before{display:none}
+  .tablebox td.c-t .tot{font-size:1.05rem}
+  .tablebox td.c-sel{grid-area:sel}
+  .tablebox td.c-sel select{min-width:0;width:100%;font-size:16px;height:42px;padding:6px 8px}
+  .tablebox td.c-q{grid-area:q}.tablebox td.c-o{grid-area:o}.tablebox td.c-pr{grid-area:pr}.tablebox td.c-d{grid-area:d}
+  .tablebox td.c-per{display:none}
+  .tablebox td[data-l]{display:block;text-align:left;line-height:1.3}
+  .tablebox td[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;color:var(--muted);margin-bottom:3px;white-space:nowrap}
+  .tablebox td.c-per{display:none}
+  .tablebox td.c-t::before{display:none}
+  .tablebox td.c-t{text-align:right}
+  .tablebox td .qty{font-size:.98rem}
+  .tablebox td .unit{font-size:.76rem;margin-left:3px}
+  .tablebox td .pk{font-size:.72rem}
+  .tablebox td input.num{width:100%;font-size:16px;height:40px;padding:6px 6px}
+  .tablebox tr.off{padding-block:10px}
+  .tablebox tr.off td.c-sel,.tablebox tr.off td.c-q,.tablebox tr.off td.c-o,.tablebox tr.off td.c-pr,.tablebox tr.off td.c-d{display:none}
+  .tablebox tr.off{grid-template-areas:"item item tot tot"}
+  .tablebox tfoot{display:none}
+  /* layout */
+  .wrap{gap:14px;padding-block:14px calc(84px + env(safe-area-inset-bottom,0px))}
+  header{gap:10px}
+  .sub{display:none}
+  .tabs{display:flex;width:100%}
+  .tabs button{flex:1;padding:11px 10px;font-size:1rem}
+  .panel{padding:14px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .inp input,.inp select{font-size:16px;padding:10px}
+  .chips{gap:6px}.chip{padding:8px 12px}
+  .waste .inp{width:100px}
+  .plan canvas{height:150px}
+  .summary{display:none}
+  .tools{gap:8px}
+  .tools .grp{width:100%}
+  .tools .grp .inp{width:96px}
+  .tools .grp .btn{flex:1}
+  #open-sum,.toast:empty{display:none}
+  .tools:has(.toast:empty){display:none}
+  .btn{min-height:44px}
 }
-@media (max-width:420px){h1{font-size:1.45rem}.tabs button{padding:8px 14px}.summary b{font-size:1.2rem}}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.mbar small{display:block;color:var(--muted);font-size:.74rem;line-height:1.2}
+.mbar b{font:700 1.25rem var(--f-display);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mbar .per2{color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums}
+.mbar .btn{min-height:46px;padding-inline:18px;white-space:nowrap}
+.mbar{display:flex}
+@media (min-width:761px){.mbar{display:none}}
+/* summary sheet */
+.sheet-bg{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--ink) 45%,transparent);overflow-y:auto;padding-block:calc(env(safe-area-inset-top,0px) + 20px) calc(env(safe-area-inset-bottom,0px) + 32px);padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.sheet{max-width:980px;margin:0 auto;background:var(--surface);color:var(--ink);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden}
+.sh-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--sunk);border-bottom:1px solid var(--line)}
+.sh-bar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sh-body{padding:22px clamp(16px,3vw,32px) 28px;display:flex;flex-direction:column;gap:18px}
+.sh-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.sh-head h2{font:700 1.5rem/1.2 var(--f-display);margin:0;text-wrap:balance}
+.sh-head .kind{color:var(--accent);font-weight:600;font-size:.95rem;margin-top:2px}
+.sh-date{color:var(--muted);font-size:.88rem;text-align:right;white-space:nowrap}
+.sh-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px}
+.sh-meta label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--muted)}
+.sh-meta input{font:500 1rem var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+.sh-spec{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.88rem;color:var(--muted)}
+.sh-spec b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.qt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
+.qt th{background:var(--ink);color:var(--surface);font-weight:600;font-size:.78rem;padding:8px;border:0;white-space:nowrap}
+.qt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.qt .n{text-align:right;white-space:nowrap}
+.qt .no{color:var(--muted);width:32px}
+.qt .nm b{display:block;font-weight:600}
+.qt .nm span{display:block;color:var(--muted);font-size:.8rem}
+.qt .cd{font:400 .78rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.qt .sm,.qt .nm span.sm{display:none}
+.tots{display:flex;justify-content:flex-end}
+.tots table{border-collapse:collapse;min-width:min(380px,100%);font-variant-numeric:tabular-nums}
+.tots td{padding:6px 0;font-size:.95rem}
+.tots td:last-child{text-align:right;padding-left:24px;white-space:nowrap}
+.tots tr.grand td{border-top:2px solid var(--ink);padding-top:10px;font:700 1.25rem var(--f-display)}
+.tots tr.grand td:last-child{color:var(--accent)}
+.tots tr.sub td{color:var(--muted);font-size:.86rem}
+.vat{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;cursor:pointer}
+.vat input{width:18px;height:18px;accent-color:var(--accent)}
+.sh-note{font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:3px}
+.sh-note p{margin:0}
+@media (max-width:640px){
+  .qt .cd,.qt .c-pr,.qt .c-dc,.qt th.c-pr,.qt th.c-dc,.qt th.cd{display:none}
+  .qt .sm,.qt .nm span.sm{display:block;color:var(--muted);font-size:.76rem;font-family:var(--f-body)}
+  .qt{font-size:.84rem}.qt td,.qt th{padding:7px 5px}
+  .qt .no,.qt th.no{display:none}
+  .qt td.q{white-space:normal;max-width:7.5em}
+  .sh-body{padding-inline:14px}
+  .sh-date{text-align:left}
+}
+@media print{
+  :root{padding:0!important}
+  body{background:#fff!important}
+  body>.wrap,.mbar,.sh-bar,.vat-row{display:none!important}
+  .sheet-bg{position:static;background:none;padding:0;overflow:visible}
+  .sheet{box-shadow:none;border-radius:0;max-width:none;background:#fff;color:#000}
+  .sh-meta input{border:0;padding:0;background:none;color:#000;font-weight:600}
+  .qt th{background:#000!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .qt tr{break-inside:avoid}
+}
+@media (max-width:420px){h1{font-size:1.4rem}.summary b{font-size:1.2rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -143,7 +240,7 @@ tfoot td{background:var(--sunk);font-weight:600;border-top:1px solid var(--line)
 
   <section class="top">
     <div class="panel">
-      <h2>ข้อมูลพื้นที่</h2>
+      <div class="phead"><h2>ข้อมูลพื้นที่</h2><button class="btn clr" id="reset" type="button">ล้างข้อมูล</button></div>
       <div class="fields" id="fields"></div>
       <p class="hint" id="hint"></p>
     </div>
@@ -163,14 +260,8 @@ tfoot td{background:var(--sunk);font-weight:600;border-top:1px solid var(--line)
 
   <div class="tools">
     <div class="grp">
-      <label for="disc-all" class="per">ส่วนลดทุกรายการ</label>
-      <div class="inp"><input id="disc-all" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="0"><span>%</span></div>
-      <button class="btn" id="disc-apply" type="button">ใช้กับทุกแถว</button>
-    </div>
-    <div class="grp">
       <span class="toast" id="toast" role="status"></span>
-      <button class="btn" id="reset" type="button">ค่าเริ่มต้น</button>
-      <button class="btn primary" id="copy" type="button">คัดลอกตาราง (วางใน Excel/LINE)</button>
+      <button class="btn primary" id="open-sum" type="button">สรุปวัสดุและราคา</button>
     </div>
   </div>
 
@@ -189,11 +280,48 @@ tfoot td{background:var(--sunk);font-weight:600;border-top:1px solid var(--line)
   <div class="notes" id="notes"></div>
 </div>
 
+<div class="mbar" id="mbar" aria-label="ยอดรวม">
+  <div><small>ยอดสุทธิ</small><b id="m-total">–</b><div class="per2" id="m-per"></div></div>
+  <button class="btn primary" id="m-sum" type="button">สรุปวัสดุและราคา</button>
+</div>
+
+<div class="sheet-bg" id="sum" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+    <div class="sh-bar">
+      <button class="btn" id="sum-close" type="button">← กลับไปแก้ไข</button>
+      <div class="grp">
+        <span class="toast" id="sum-toast" role="status"></span>
+        <button class="btn" id="sum-copy" type="button">คัดลอกตาราง</button>
+        <button class="btn primary" id="sum-print" type="button" hidden>พิมพ์ / บันทึก PDF</button>
+      </div>
+    </div>
+    <div class="sh-body">
+      <div class="sh-head">
+        <div><h2 id="sh-title">สรุปวัสดุและราคา</h2><div class="kind" id="sh-kind"></div></div>
+        <div class="sh-date" id="sh-date"></div>
+      </div>
+      <div class="sh-spec" id="sh-spec"></div>
+      <div style="overflow-x:auto">
+        <table class="qt">
+          <thead><tr><th class="no">#</th><th class="cd">รหัสสินค้า</th><th>รายการ</th><th class="n">จำนวน</th><th class="n c-pr">ราคา/หน่วย</th><th class="n c-dc">ส่วนลด</th><th class="n">จำนวนเงิน (บาท)</th></tr></thead>
+          <tbody id="sh-rows"></tbody>
+        </table>
+      </div>
+      <div class="tots"><table><tbody id="sh-tots"></tbody></table></div>
+      <div class="vat-row"><label class="vat"><input type="checkbox" id="sh-vat"> คิด VAT 7% เพิ่มจากยอดสุทธิ</label></div>
+      <div class="sh-note">
+        <p>ราคาตาม Gyproc Price List 2026 ยังไม่รวมค่าขนส่ง · ปริมาณรวมเผื่อเศษตามที่ระบุ และปัดขึ้นเป็นจำนวนเต็ม/ตามขนาดแพ็ค</p>
+        <p>เป็นค่าประมาณการสำหรับผลิตภัณฑ์ของ บ.ไทยผลิตภัณฑ์ยิบซั่ม จำกัด (มหาชน) ปริมาณจริงขึ้นกับแบบก่อสร้างและหน้างาน</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-const DATA = {"C_main":[{"n":"XL50","b":4000,"c":null,"kg":1.4,"p":115,"code":"520040020000005","pk":20,"ok":1},{"n":"ML50A","b":4000,"c":null,"kg":1.09,"p":98,"code":"520040020000004","pk":20,"ok":1},{"n":"SL40","b":4000,"c":null,"kg":0.77,"p":67,"code":"520040010000005","pk":20,"ok":1},{"n":"Gypframe ZL50T","b":4000,"c":null,"kg":1,"p":89,"code":"520040010000007","pk":10},{"n":"Gypframe ZL40","b":4000,"c":null,"kg":0.77,"p":59,"code":"520040010000008","pk":10},{"n":"Gypframe ZL35","b":4000,"c":null,"kg":0.7,"p":45,"code":"520040013000003","pk":10}],"C_sub":[{"n":"XL50","b":4000,"c":null,"kg":1.4,"p":115,"code":"520040020000005","pk":20,"ok":1},{"n":"ML50A","b":4000,"c":null,"kg":1.09,"p":98,"code":"520040020000004","pk":20,"ok":1},{"n":"SL40","b":4000,"c":null,"kg":0.77,"p":67,"code":"520040010000005","pk":20,"ok":1},{"n":"Gypframe ZL50T","b":4000,"c":null,"kg":1,"p":89,"code":"520040010000007","pk":10},{"n":"Gypframe ZL40","b":4000,"c":null,"kg":0.77,"p":59,"code":"520040010000008","pk":10},{"n":"Gypframe ZL35","b":4000,"c":null,"kg":0.7,"p":45,"code":"520040013000003","pk":10}],"C_clip":[{"n":"XL9","b":115,"c":45,"kg":0.18,"p":5.5,"code":"520080110000008","pk":100,"ok":1},{"n":"ML9A","b":90,"c":35,"kg":0.02,"p":3.75,"code":"520080110000007","pk":100,"ok":1},{"n":"SL9","b":80,"c":35,"kg":0.01,"p":1.75,"code":"520080110000002","pk":200,"ok":1}],"C_conn":[{"n":"XL3","b":90,"c":null,"kg":0.03,"p":8,"code":"520088250000001","pk":20,"ok":1},{"n":"ML3A","b":90,"c":null,"kg":0.03,"p":5.5,"code":"520088240000001","pk":40,"ok":1}],"C_hook":[{"n":"XL1","b":205,"c":26,"kg":0.08,"p":4,"code":"520088230000001","pk":40,"ok":1},{"n":"ML1A","b":200,"c":22,"kg":0.05,"p":4,"code":"520088220000001","pk":40,"ok":1},{"n":"ML1","b":200,"c":null,"kg":0.05,"p":4,"code":"520080120000001","pk":40,"ok":1},{"n":"ML75","b":190,"c":29.5,"kg":0.03,"p":12,"code":"520080130000001","pk":80,"ok":1}],"C_cleat":[{"n":"Soffit cleat","b":25,"c":25,"kg":0.018,"p":2.25,"code":"520080050000001","pk":100,"ok":1}],"C_joiner":[{"n":"Rod-Joiner","b":90,"c":19,"kg":0.009,"p":6,"code":"520080030000003","pk":100,"ok":1}],"C_rod":[{"n":"Steel rod 4mm","b":3000,"c":null,"kg":0.3,"p":20,"code":"520080010000001","pk":50,"ok":1}],"C_angle":[{"n":"GA1","b":2400,"c":null,"kg":0.43,"p":36,"code":"520040050000003","pk":10,"ok":1},{"n":"SA1","b":2400,"c":null,"kg":0.18,"p":22,"code":"520040070000001","pk":10,"ok":1},{"n":"Gypframe ZA50T","b":2400,"c":null,"kg":0.4,"p":33,"code":"520040050000004","pk":25},{"n":"Gypframe ZA30","b":2400,"c":null,"kg":0.18,"p":19,"code":"520040070000003","pk":25}],"C_board":[{"n":"RG 9mm 1200x2400","b":2400,"c":1200,"kg":16.04,"p":238,"code":"100010020000005","pk":2,"ok":1},{"n":"RG 12mm 1200x2400","b":2400,"c":1200,"kg":23.04,"p":268,"code":"100010020000044","pk":2,"ok":1},{"n":"RG 12.5mm 1200x2400","b":2400,"c":1200,"kg":0,"p":0,"code":"","pk":2},{"n":"RG 12.7mm 1220x2440","b":2440,"c":1220,"kg":0,"p":0,"code":"","pk":2},{"n":"RG 15mm 1200x2400","b":2400,"c":1200,"kg":32,"p":379,"code":"100010020000070","pk":2,"ok":1},{"n":"RG 15.9mm 1220x2440","b":2440,"c":1220,"kg":0,"p":0,"code":"","pk":2},{"n":"RG 16mm 1200x2400","b":2400,"c":1200,"kg":0,"p":0,"code":"","pk":2},{"n":"Gypline RG 9mm 1200x2400","b":2400,"c":1200,"kg":0,"p":172,"code":"100010020900018","pk":2},{"n":"Gypline MR 9mm 1200x2400","b":2400,"c":1200,"kg":0,"p":250,"code":"100040020000046","pk":2},{"n":"Gypline Foil 9mm 1200x2400","b":2400,"c":1200,"kg":0,"p":250,"code":"100050020900003","pk":2},{"n":"RG 9mm Foil 1200x2400","b":2400,"c":1200,"kg":16.13,"p":352,"code":"100050020000001","pk":2,"ok":1},{"n":"RG 12mm Foil 1200x2400","b":2400,"c":1200,"kg":23.04,"p":395,"code":"100050020000003","pk":2},{"n":"RG 15mm Foil 1200x2400","b":2400,"c":1200,"kg":32,"p":500,"code":"100050020000004","pk":2},{"n":"Gyptone Line 6 12.5mm 1200x2400 4","b":2400,"c":1200,"kg":23.1,"p":1100,"code":"280020030000003","pk":2},{"n":"Gyptone Line 6 12.5mm 1200x2400 2","b":2400,"c":1200,"kg":23.1,"p":1000,"code":"280020030000004","pk":2},{"n":"Gyptone Quattro 41 Activ 12.5mm 1200x2400 4","b":2400,"c":1200,"kg":27.36,"p":1300,"code":"280020030000010","pk":2},{"n":"Gyptone Quattro 41 Activ 12.5mm 1200x2400 2","b":2400,"c":1200,"kg":27.36,"p":1200,"code":"280020030000009","pk":2},{"n":"Gyptone Quattro 41 12.5mm 1200x2400 4","b":2400,"c":1200,"kg":27.36,"p":1100,"code":"220010010000001","pk":2,"ok":1},{"n":"Gyptone Quattro 41 12.5mm 1200x2400 2","b":2400,"c":1200,"kg":27.36,"p":1000,"code":"280020030000002","pk":2},{"n":"Gyptone Sixto 63 12.5mm 1200x2400 4","b":2400,"c":1200,"kg":27.36,"p":1100,"code":"280020030000005","pk":2},{"n":"Gyptone Sixto 63 12.5mm 1200x2400 2","b":2400,"c":1200,"kg":27.36,"p":1000,"code":"280020030000006","pk":2},{"n":"DU 13mm 1200x2400","b":2400,"c":1200,"kg":33.12,"p":495,"code":"100020021300001","pk":2,"ok":1},{"n":"Habito 12.5mm 1200x2400","b":2400,"c":1200,"kg":34.6,"p":804,"code":"100170020000002","pk":2,"ok":1},{"n":"M2TECH 9mm 1200x2400","b":2400,"c":1200,"kg":19,"p":368,"code":"100160020000009","pk":2,"ok":1},{"n":"M2TECH 12mm 1200x2400","b":2440,"c":1220,"kg":24.53,"p":680,"code":"100160020000011","pk":2},{"n":"Glasroc H 12.5mm 1200x2400","b":2400,"c":1200,"kg":30.24,"p":765,"code":"110110020000002","pk":2,"ok":1},{"n":"Glasroc X 9mm 1200x2400","b":2400,"c":1200,"kg":19.3,"p":780,"code":"100180020100002","pk":2,"ok":1},{"n":"Glasroc X 12.5mm 1200x2400","b":2400,"c":1200,"kg":30.24,"p":835,"code":"100180020100001","pk":2,"ok":1},{"n":"MR 9mm 1200x2400","b":2400,"c":1200,"kg":19.87,"p":352,"code":"100040020000002","pk":2,"ok":1},{"n":"MR 12mm 1200x2400","b":2400,"c":1200,"kg":25.52,"p":395,"code":"100040020000007","pk":2,"ok":1},{"n":"MR 15.9mm 1220x2440","b":2440,"c":1220,"kg":0,"p":523.375,"code":"","pk":2},{"n":"FS 12.5mm 1200x2400","b":2400,"c":1200,"kg":0,"p":429,"code":"","pk":2},{"n":"FS 12.7mm 1220x2440","b":2440,"c":1220,"kg":29.25,"p":446,"code":"100020020000015","pk":2,"ok":1},{"n":"FS 13mm 1200x2400","b":2400,"c":1200,"kg":29.25,"p":446,"code":"100020020000009","pk":2,"ok":1},{"n":"FS 15.9mm 1220x2440","b":2440,"c":1220,"kg":36.92,"p":500,"code":"100020020000027","pk":2,"ok":1},{"n":"FS 16mm 1200x2400","b":2400,"c":1200,"kg":36.92,"p":500,"code":"100020020000013","pk":2,"ok":1},{"n":"M2TECH UL 12.7mm 1220x2440","b":2440,"c":1220,"kg":0,"p":0,"code":"","pk":2},{"n":"M2TECH UL 15.9mm 1220x2440","b":2440,"c":1220,"kg":0,"p":0,"code":"","pk":2},{"n":"ThermaLine 59mm 1200x2400","b":2400,"c":1200,"kg":22.2,"p":1990,"code":"100090020000004","pk":2,"ok":1},{"n":"ThermaLine 44mm 1200x2400","b":2400,"c":1200,"kg":21.5,"p":1490,"code":"100090020000017","pk":2,"ok":1},{"n":"ThermaLine 29mm 1200x2400","b":2400,"c":1200,"kg":20.9,"p":1050,"code":"100090020000018","pk":2,"ok":1},{"n":"ThermaLine MR 59mm 1200x2400","b":2400,"c":1200,"kg":23.78,"p":2290,"code":"100090020000019","pk":2,"ok":1},{"n":"ThermaLine MR 29mm 1200x2400","b":2400,"c":1200,"kg":22.48,"p":1210,"code":"100090020000008","pk":2,"ok":1},{"n":"Shaftliner 25.4mm 600x2400","b":2400,"c":600,"kg":0,"p":620,"code":"","pk":2},{"n":"All-in Wall 16mm 1200x2400","b":2400,"c":1200,"kg":41.18,"p":532,"code":"100020021600001","pk":2,"ok":1},{"n":"X20 RG 9mm 1200x2400","b":2400,"c":1200,"kg":17.1,"p":294,"code":"100010020920001","pk":2,"ok":1},{"n":"MR 15mm 1200x2400","b":2400,"c":1200,"kg":34.651,"p":500,"code":"100040020000164","pk":2,"ok":1},{"n":"FS 15mm 1200x2400","b":2400,"c":1200,"kg":34.21,"p":500,"code":"100020020000012","pk":2,"ok":1},{"n":"X-Ray 12.5mm 600x2400","b":2400,"c":600,"kg":25.85,"p":2050,"code":"110180020000001","pk":2,"ok":1}],"C_bolt":[{"n":"Expansion bolt 6mm","b":33,"c":null,"kg":0.01,"p":2,"code":"520080070000001","pk":100,"ok":1}],"C_screwIn":[{"n":"Drywall screw 25mm","b":25,"c":null,"kg":1,"p":95,"code":"520080080000001","pk":1,"ok":1},{"n":"Drywall screw 38mm","b":38,"c":null,"kg":1,"p":115,"code":"520080080000002","pk":1,"ok":1},{"n":"Hartfix screw 25mm","b":25,"c":null,"kg":0,"p":550,"code":"520080080000011","pk":1},{"n":"Hartfix screw 38mm","b":38,"c":null,"kg":0,"p":600,"code":"520080080000012","pk":1,"ok":1},{"n":"Hartfix screw 45mm","b":45,"c":null,"kg":0,"p":680,"code":"520080080000013","pk":1,"ok":1},{"n":"Screw 75mm","b":75,"c":null,"kg":1,"p":115,"code":"520080080000005","pk":1,"ok":1}],"C_screwOut":[{"n":"Drywall screw 38mm","b":38,"c":null,"kg":1,"p":115,"code":"520080080000002","pk":1,"ok":1},{"n":"Screw 75mm","b":75,"c":null,"kg":1,"p":115,"code":"520080080000005","pk":1,"ok":1},{"n":"Hartfix screw 38mm","b":38,"c":null,"kg":0,"p":600,"code":"520080080000012","pk":500,"ok":1},{"n":"Hartfix screw 45mm","b":45,"c":null,"kg":0,"p":680,"code":"520080080000013","pk":500,"ok":1}],"C_wafer":[{"n":"Wafer head screw 13mm","b":13,"c":null,"kg":1,"p":320,"code":"520080080000004","pk":1,"ok":1}],"C_joint":[{"n":"Gyproc Jointing 60 (25 kg)","b":25,"c":null,"kg":26.06,"p":212,"code":"410010010100005","pk":1,"ok":1},{"n":"Gyproc Super Joint","b":20,"c":null,"kg":20,"p":190,"code":"410010010800001","pk":1},{"n":"weber Base Ultra Joint","b":4,"c":null,"kg":4,"p":470,"code":"FGW131004B7","pk":1},{"n":"Gyproc Jointing 90 (25 kg)","b":25,"kg":26.06,"p":212,"code":"410010010500003","pk":1,"ok":1},{"n":"Gyproc Jointing Smooth (25 kg)","b":25,"kg":26.06,"p":212,"code":"410010010100006","pk":1,"ok":1},{"n":"Gyproc Jointing 60 (10 kg)","b":10,"kg":10.12,"p":105,"code":"410010010100004","pk":1,"ok":1}],"C_tape":[{"n":"Cotton tape","b":25,"c":null,"kg":0.75,"p":110,"code":"520080140000001","pk":1,"div":3,"ok":1},{"n":"Fiber mesh 5I","b":20,"c":null,"kg":0.6,"p":31.5,"code":"520080140000011","pk":1,"ok":1},{"n":"Weber BE14 Tape (10m.)","b":10,"c":null,"kg":1,"p":929,"code":"","pk":1}],"C_ins":[{"n":"Glass wool 24k","b":1200,"c":15000,"kg":21.6,"p":3270,"code":"","pk":1},{"n":"Mineral wool 40k","b":600,"c":1200,"kg":1.44,"p":108,"code":"","pk":6},{"n":"ISOVER Glass Wool 12 kg/m3 2Rolls/Pack 50x600x20000","b":1200,"c":20000,"kg":14.4,"p":1310,"code":"","pk":1},{"n":"ISOVER Glass Wool 16 kg/m3 2Rolls/Pack 50x600x15000","b":1200,"c":15000,"kg":14.4,"p":1310,"code":"","pk":1},{"n":"ISOVER Glass Wool 24 kg/m3 2Rolls/Pack 50x600x15000","b":1200,"c":15000,"kg":21.6,"p":1980,"code":"710088260000009","pk":1,"ok":1},{"n":"ISOVER Glass Wool 24 kg/m3 75x1200x10000","b":1200,"c":10000,"kg":21.6,"p":1810,"code":"710088260000018","pk":1},{"n":"ISOVER Glass Wool 32 kg/m3 2Rolls/Pack 50x600x10000","b":1200,"c":10000,"kg":19.2,"p":1650,"code":"","pk":1},{"n":"ISOVER Glass Wool 40 kg/m3 2Rolls/Pack 50x600x10000","b":1200,"c":10000,"kg":24,"p":2250,"code":"710088260000011","pk":1,"ok":1},{"n":"ISOVER Glass Wool 40 kg/sq.m 50x1200x10000","b":1200,"c":10000,"kg":24,"p":2250,"code":"710088260000010","pk":1},{"n":"ISOVER Rockinsul Stonewool 40kg/m3 12Slabs/Pack 25x600x1200","b":7200,"c":1200,"kg":8.64,"p":700,"code":"","pk":1},{"n":"ISOVER Rockinsul Stonewool 40kg/m3 6Slabs/Pack 50x600x1200","b":3600,"c":1200,"kg":8.64,"p":700,"code":"710088299000001","pk":1,"ok":1},{"n":"ISOVER Rockinsul Stonewool 40kg/m3 4Slabs/Pack 75x600x1200","b":2400,"c":1200,"kg":8.64,"p":700,"code":"710088299000007","pk":1},{"n":"ISOVER Rockinsul Stonewool 48kg/m3 12Slabs/Pack 25x600x1200","b":7200,"c":1200,"kg":10.368,"p":800,"code":"","pk":1},{"n":"ISOVER Rockinsul Stonewool 48kg/m3 6Slabs/Pack 50x600x1200","b":3600,"c":1200,"kg":10.368,"p":800,"code":"710088299000006","pk":1},{"n":"ISOVER Rockinsul Stonewool 48kg/m3 4Slabs/Pack 75x600x1200","b":2400,"c":1200,"kg":10.368,"p":800,"code":"710088299000005","pk":1},{"n":"ISOVER Rockinsul Stonewool 60kg/m3 12Slabs/Pack 25x600x1200","b":7200,"c":10000,"kg":12.96,"p":900,"code":"","pk":1},{"n":"ISOVER Rockinsul Stonewool 60kg/m3 6Slabs/Pack 50x600x1200","b":3600,"c":1200,"kg":12.96,"p":900,"code":"710088299000002","pk":1,"ok":1},{"n":"ISOVER Rockinsul Stonewool 60kg/m3 4Slabs/Pack 75x600x1200","b":2400,"c":1200,"kg":12.96,"p":900,"code":"","pk":1},{"n":"ISOVER Rockinsul Stonewool 80kg/m3 12Slabs/Pack 25x600x1200","b":7200,"c":10000,"kg":17.28,"p":1080,"code":"710088299000004","pk":1},{"n":"ISOVER Rockinsul Stonewool 80kg/m3 6Slabs/Pack 50x600x1200","b":3600,"c":1200,"kg":17.28,"p":1080,"code":"710088299000003","pk":1,"ok":1},{"n":"ISOVER Rockinsul Stonewool 80kg/m3 4Slabs/Pack 75x600x1200","b":2400,"c":1200,"kg":17.28,"p":1080,"code":"","pk":1}],"T_main":[{"n":"GypFrame Grid 32M24 3600","b":3600,"c":null,"kg":1.25,"p":108,"code":"530010010100001","pk":1,"ok":1},{"n":"GypFrame Grid 32M24 3630","b":3630,"c":null,"kg":1.28,"p":108,"code":"530010010100002","pk":1,"ok":1},{"n":"GypFrame Grid 38M24 3600","b":3600,"c":null,"kg":1.48,"p":126,"code":"530020020100001","pk":1,"ok":1},{"n":"GypFrame Grid 38M24 3630","b":3630,"c":null,"kg":1.52,"p":126,"code":"530020020100002","pk":1,"ok":1},{"n":"GypFrame Grid 38M15 3600","b":3600,"c":null,"kg":0.85,"p":145,"code":"530050050100001","pk":1,"ok":1}],"T_c600":[{"n":"GypFrame Grid 32C24 600","b":600,"c":null,"kg":0.21,"p":18.5,"code":"530010010200001","pk":1,"ok":1},{"n":"GypFrame Grid 32C24 605","b":605,"c":null,"kg":0.22,"p":18.5,"code":"530010010200002","pk":1,"ok":1},{"n":"GypFrame Grid 38C24 600","b":600,"c":null,"kg":0.25,"p":21,"code":"530020020200001","pk":1,"ok":1},{"n":"GypFrame Grid 38C24 605","b":605,"c":null,"kg":0.26,"p":21,"code":"530020020200002","pk":1,"ok":1},{"n":"GypFrame Grid 38C15 600","b":600,"c":null,"kg":0.13,"p":23,"code":"530050050200001","pk":1,"ok":1}],"T_c1200":[{"n":"GypFrame Grid 32C24 1200","b":1200,"c":null,"kg":0.41,"p":37,"code":"530010010200003","pk":1,"ok":1},{"n":"GypFrame Grid 32C24 1210","b":1210,"c":null,"kg":0.42,"p":37,"code":"530010010200004","pk":1,"ok":1},{"n":"GypFrame Grid 38C24 1200","b":1200,"c":null,"kg":0.49,"p":42,"code":"530020020200003","pk":1,"ok":1},{"n":"GypFrame Grid 38C24 1210","b":1210,"c":null,"kg":0.5,"p":42,"code":"530020020200004","pk":1,"ok":1},{"n":"GypFrame Grid 38C15 1200","b":1200,"c":null,"kg":0.25,"p":45,"code":"530050050200002","pk":1,"ok":1}],"T_hook":[{"n":"T-Bar suspension hook","b":200,"c":4,"kg":0.02,"p":2.5,"code":"520080040000001","pk":1,"ok":1}],"T_cleat":[{"n":"Soffit cleat","b":25,"c":25,"kg":0.018,"p":2.25,"code":"520080050000001","pk":1,"ok":1}],"T_joiner":[{"n":"Rod-Joiner","b":90,"c":19,"kg":0.009,"p":6,"code":"520080030000003","pk":1,"ok":1}],"T_rod":[{"n":"Steel rod 4mm","b":3000,"c":null,"kg":0.3,"p":20,"code":"520080010000001","pk":1,"ok":1}],"T_angle":[{"n":"Grid wall angle 24","b":3600,"c":null,"kg":0.73,"p":85,"code":"530010010300001","pk":1,"ok":1},{"n":"Grid wall angle 15","b":3600,"c":null,"kg":0.56,"p":95,"code":"530050050300001","pk":1},{"n":"Grid M-Bar angle","b":3600,"c":null,"kg":0.4,"p":110,"code":"530050050400001","pk":1}],"T_board":[{"n":"9mm RG 595","b":595,"c":595,"kg":1.98,"p":30,"code":"100010010000018","pk":1,"ok":1},{"n":"9mm RG 600","b":600,"c":600,"kg":2.02,"p":30,"code":"100010010000022","pk":1,"ok":1},{"n":"9mm RG 1195","b":1195,"c":595,"kg":3.98,"p":61,"code":"100010010000021","pk":1,"ok":1},{"n":"9mm RG 1200","b":1200,"c":600,"kg":4.03,"p":61,"code":"100010010000023","pk":1,"ok":1},{"n":"12mm RG 595","b":595,"c":595,"kg":2.83,"p":36.5,"code":"100010010000061","pk":1,"ok":1},{"n":"12mm RG 600","b":600,"c":600,"kg":2.88,"p":36.5,"code":"100010010000066","pk":1,"ok":1},{"n":"12mm RG 1195","b":1195,"c":595,"kg":5.69,"p":73,"code":"100010010000064","pk":1},{"n":"12mm RG 1200","b":1200,"c":600,"kg":5.76,"p":73,"code":"100010010000067","pk":1,"ok":1},{"n":"9mm MR 595","b":595,"c":595,"kg":2.46,"p":45,"code":"100040010000003","pk":1,"ok":1},{"n":"9mm MR 600","b":600,"c":600,"kg":2.5,"p":45,"code":"100040010000006","pk":1,"ok":1},{"n":"9mm MR 1195","b":1195,"c":595,"kg":4.92,"p":89,"code":"100040010000005","pk":1},{"n":"9mm MR 1200","b":1200,"c":600,"kg":5,"p":89,"code":"100040010000007","pk":1,"ok":1},{"n":"12mm MR 595","b":595,"c":595,"kg":3.16,"p":53,"code":"100040010000014","pk":1,"ok":1},{"n":"12mm MR 600","b":600,"c":600,"kg":3.2,"p":53,"code":"100040010000017","pk":1},{"n":"12mm MR 1195","b":1195,"c":595,"kg":6.33,"p":106,"code":"100040010000016","pk":1},{"n":"12mm MR 1200","b":1200,"c":600,"kg":6.41,"p":106,"code":"100040010000018","pk":1,"ok":1},{"n":"9mm FB 595","b":595,"c":595,"kg":1.98,"p":45,"code":"100050010000004","pk":1},{"n":"9mm FB 600","b":600,"c":600,"kg":2.02,"p":45,"code":"100050010000007","pk":1},{"n":"9mm FB 1195","b":1195,"c":595,"kg":3.98,"p":89,"code":"100050010000006","pk":1},{"n":"9mm FB 1200","b":1200,"c":600,"kg":4.03,"p":89,"code":"100050010000008","pk":1,"ok":1},{"n":"12mm FB 595","b":595,"c":595,"kg":2.83,"p":53,"code":"100050010000015","pk":1},{"n":"12mm FB 600","b":600,"c":600,"kg":2.88,"p":53,"code":"100050010000018","pk":1},{"n":"12mm FB 1195","b":1195,"c":595,"kg":5.69,"p":106,"code":"100050010000017","pk":1},{"n":"12mm FB 1200","b":1200,"c":600,"kg":5.76,"p":106,"code":"100050010000019","pk":1},{"n":"CasoRoc Regular 9mm 595","b":595,"c":595,"kg":1.98,"p":35,"code":"210010160900001","pk":1,"ok":1},{"n":"CasoRoc Regular 9mm 600","b":600,"c":600,"kg":2.02,"p":35,"code":"210010160900002","pk":1,"ok":1},{"n":"CasoRoc Regular 9mm 1195","b":595,"c":1195,"kg":3.98,"p":70,"code":"210010160900004","pk":1,"ok":1},{"n":"CasoRoc Regular 9mm 1200","b":600,"c":1200,"kg":4.03,"p":70,"code":"210010160900003","pk":1,"ok":1},{"n":"CasoRoc Regular 12mm 595","b":595,"c":595,"kg":2.83,"p":40,"code":"210010161200003","pk":1,"ok":1},{"n":"CasoRoc Regular 12mm 600","b":600,"c":600,"kg":2.88,"p":50,"code":"210010161200005","pk":1,"ok":1},{"n":"CasoRoc Regular 12mm 1195","b":595,"c":1195,"kg":5.69,"p":79,"code":"210010161200001","pk":1,"ok":1},{"n":"CasoRoc Regular 12mm 1200","b":600,"c":1200,"kg":5.76,"p":79,"code":"210010161200002","pk":1,"ok":1},{"n":"CasoRoc MR 9mm 595","b":595,"c":595,"kg":2.46,"p":46,"code":"210020160900001","pk":1,"ok":1},{"n":"CasoRoc MR 9mm 600","b":600,"c":600,"kg":2.5,"p":46,"code":"210020160900003","pk":1},{"n":"CasoRoc MR 9mm 1195","b":595,"c":1195,"kg":4.92,"p":92,"code":"210020160900005","pk":1,"ok":1},{"n":"CasoRoc MR 9mm 1200","b":600,"c":1200,"kg":5,"p":92,"code":"210020160900002","pk":1},{"n":"CasoRoc MR 12mm 595","b":595,"c":595,"kg":3.31,"p":57,"code":"210020161200003","pk":1,"ok":1},{"n":"CasoRoc MR 12mm 1195","b":595,"c":1195,"kg":6.5,"p":111,"code":"210020161200001","pk":1,"ok":1},{"n":"CasoRoc MR 12mm 1200","b":600,"c":1200,"kg":6.5,"p":111,"code":"210020161200002","pk":1,"ok":1},{"n":"CasoRoc Foil Backed 9mm 595","b":595,"c":595,"kg":1.98,"p":46,"code":"210030160900002","pk":1,"ok":1},{"n":"CasoRoc Foil Backed 9mm 1200","b":600,"c":1200,"kg":4.03,"p":92,"code":"210030160900001","pk":1,"ok":1},{"n":"CasoRoc Foil Backed 12mm 1195","b":595,"c":1195,"kg":5.69,"p":111,"code":"210030161200002","pk":1},{"n":"CasoRoc Foil Backed 12mm 1200","b":600,"c":1200,"kg":5.76,"p":111,"code":"210030161200001","pk":1},{"n":"CasoSTAR 9mm 595","b":595,"c":595,"kg":1.98,"p":45,"code":"210010080900001","pk":1},{"n":"CasoSTAR 9mm 600","b":600,"c":600,"kg":2.02,"p":45,"code":"210010080900002","pk":1},{"n":"CasoSTAR 12mm 1195","b":595,"c":1195,"kg":5.69,"p":99,"code":"210010081200001","pk":1},{"n":"CasoSTAR 12mm 1200","b":600,"c":1200,"kg":5.76,"p":99,"code":"210010081200002","pk":1},{"n":"CasoPIN 9mm 595","b":595,"c":595,"kg":1.98,"p":45,"code":"210010090900001","pk":1},{"n":"CasoPIN 9mm 600","b":600,"c":600,"kg":2.02,"p":45,"code":"210010090900002","pk":1},{"n":"CasoPIN 12mm 1195","b":595,"c":1195,"kg":5.69,"p":99,"code":"210010091200001","pk":1},{"n":"CasoPIN 12mm 1200","b":600,"c":1200,"kg":5.76,"p":99,"code":"210010091200002","pk":1},{"n":"CasoMOON 9mm 595","b":595,"c":595,"kg":1.98,"p":45,"code":"210010110900001","pk":1,"ok":1},{"n":"CasoMOON 9mm 600","b":600,"c":600,"kg":2.02,"p":45,"code":"210010110900002","pk":1,"ok":1},{"n":"CasoMOON 12mm 1195","b":595,"c":1195,"kg":5.69,"p":99,"code":"210010111200001","pk":1},{"n":"CasoMOON 12mm 1200","b":600,"c":1200,"kg":5.76,"p":99,"code":"210010111200002","pk":1,"ok":1},{"n":"CasoOCEAN 9mm 595","b":595,"c":595,"kg":1.98,"p":45,"code":"210010070900001","pk":1},{"n":"CasoOCEAN 9mm 600","b":600,"c":600,"kg":2.02,"p":45,"code":"210010070900002","pk":1},{"n":"CasoOCEAN 12mm 1195","b":595,"c":1195,"kg":5.69,"p":99,"code":"210010071200001","pk":1},{"n":"CasoOCEAN 12mm 1200","b":600,"c":1200,"kg":5.76,"p":99,"code":"210010071200002","pk":1},{"n":"ProClean Color 8mm Crystal White 600","b":600,"c":600,"kg":1.91,"p":30,"code":"150010120000011","pk":1,"ok":1},{"n":"ProClean Color 8mm Crystal White 1200","b":600,"c":1200,"kg":3.82,"p":60,"code":"150010120000019","pk":1},{"n":"ProClean Color 8mm Crystal Green 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000021","pk":1},{"n":"ProClean Color 8mm Sky Blue 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000031","pk":1},{"n":"ProClean Color 8mm Pearl Pink 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000041","pk":1},{"n":"ProClean Color 8mm Snow white 600","b":600,"c":600,"kg":1.91,"p":26,"code":"150010120000020","pk":1,"ok":1},{"n":"ProClean Design 8mm เศรษฐีสี่ทิศ 600","b":600,"c":600,"kg":1.86,"p":32,"code":"150010120000072","pk":1,"ok":1},{"n":"ProClean Design 8mm Daisy (เสน่ห์เดซี่) 600","b":600,"c":600,"kg":1.86,"p":32,"code":"150010120000071","pk":1,"ok":1},{"n":"ProClean Design 8mm Water Lily 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000052","pk":1,"ok":1},{"n":"ProClean Design 8mm Blue Pollen 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000053","pk":1},{"n":"ProClean Design 8mm Pink Lobe 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000054","pk":1,"ok":1},{"n":"ProClean Design 8mm Green Flora 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000055","pk":1,"ok":1},{"n":"ProClean Design 8mm Mari Gold 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000056","pk":1},{"n":"CasoClean 12mm 595 Reveal","b":595,"c":595,"kg":3.04,"p":100,"code":"150010130000001","pk":1,"ok":1},{"n":"Gyprex Granular 9mm 595","b":595,"c":595,"kg":1.98,"p":65,"code":"150010110900212","pk":1},{"n":"Gyprex Granular 9mm 600","b":600,"c":600,"kg":2.02,"p":65,"code":"150010110000027","pk":1},{"n":"Gyprex Granular 12mm 1195","b":595,"c":1195,"kg":5.69,"p":139,"code":"150010110000028","pk":1},{"n":"Gyprex Granular 12mm 1200","b":600,"c":1200,"kg":5.76,"p":139,"code":"150010110000029","pk":1},{"n":"Gyprex Dew drop 9mm 595","b":595,"c":595,"kg":1.98,"p":65,"code":"150010080900032","pk":1},{"n":"Gyprex Dew drop 9mm 600","b":600,"c":600,"kg":2.02,"p":65,"code":"150010080900033","pk":1},{"n":"Gyprex Dew drop 12mm 1195","b":595,"c":1195,"kg":5.69,"p":139,"code":"150010080900034","pk":1},{"n":"Gyprex Dew drop 12mm 1200","b":600,"c":1200,"kg":5.76,"p":139,"code":"150010080900035","pk":1},{"n":"Gyprex Plain white 9mm 595","b":595,"c":595,"kg":1.98,"p":65,"code":"150010030000041","pk":1,"ok":1},{"n":"Gyprex Plain white 9mm 600","b":600,"c":600,"kg":2.02,"p":65,"code":"150010030000042","pk":1,"ok":1},{"n":"Gyprex Plain white 12mm 1195","b":595,"c":1195,"kg":5.69,"p":139,"code":"150010030000043","pk":1,"ok":1},{"n":"Gyprex Plain white 12mm 1200","b":600,"c":1200,"kg":5.76,"p":139,"code":"150010030000044","pk":1,"ok":1},{"n":"ThermaTile 59mm 600","b":600,"c":600,"kg":2.48,"p":220,"code":"150010140000002","pk":1,"ok":1},{"n":"ThermaTile 29mm 600","b":600,"c":600,"kg":2.23,"p":120,"code":"150010140000005","pk":1,"ok":1},{"n":"Gyptone Activ'Air Line 4 10mm 600","b":600,"c":600,"kg":2.24,"p":180,"code":"220010010000006","pk":1},{"n":"Gyptone Activ'Air Line 4 10mm 600 Reveal","b":600,"c":600,"kg":2.24,"p":230,"code":"220050040012502","pk":1},{"n":"Gyptone Activ'Air Point 11 10mm 600","b":600,"c":600,"kg":2.24,"p":180,"code":"220010010000009","pk":1,"ok":1},{"n":"Gyptone Activ'Air Point 11 10mm 600 Reveal","b":600,"c":600,"kg":2.24,"p":230,"code":"220010040000002","pk":1,"ok":1},{"n":"Gyptone Activ'Air Quarttro 20 10mm 600","b":600,"c":600,"kg":2.24,"p":180,"code":"220010010000008","pk":1,"ok":1},{"n":"Gyptone Activ'Air Quarttro 20 10mm 600 Reveal","b":600,"c":600,"kg":2.24,"p":230,"code":"220060040012503","pk":1,"ok":1},{"n":"Gyptone Activ'Air Base 31 10mm 600","b":600,"c":600,"kg":2.24,"p":180,"code":"220010010000007","pk":1},{"n":"Gyptone Activ'Air Base 31 10mm 600 Reveal","b":600,"c":600,"kg":2.24,"p":230,"code":"220070040012502","pk":1},{"n":"แผ่นยิปรอคยิปโทนไทล์ฟอกอากาศซิกโต 60 ดี2","b":600,"c":600,"kg":5.76,"p":0,"code":"220010050000001","pk":6},{"n":"Eurocoustic 12mm 595","b":595,"c":595,"kg":0.41,"p":125,"code":"250400010000001","pk":1,"ok":1},{"n":"Eurocoustic 12mm 1195","b":595,"c":1195,"kg":0.82,"p":250,"code":"250400010000004","pk":1,"ok":1},{"n":"Eurocoustic 15mm 595","b":595,"c":595,"kg":0.459,"p":140,"code":"250400010000002","pk":1,"ok":1},{"n":"Eurocoustic 15mm 1195","b":595,"c":1195,"kg":1.019,"p":280,"code":"250400010000005","pk":1,"ok":1},{"n":"Fibrotone Fine Fissure 16mm 595","b":595,"c":595,"kg":1.22,"p":100,"code":"260010010010018","pk":1,"ok":1},{"n":"Fibrotone Fine Fissure 16mm 595 Reveal","b":595,"c":595,"kg":1.22,"p":140,"code":"260010010010019","pk":1,"ok":1},{"n":"Fibrotone Fine Fissure 16mm 1195","b":595,"c":1195,"kg":2.44,"p":200,"code":"260010010010020","pk":1,"ok":1},{"n":"Fibrotone Fine Fissure 16mm 1195 Reveal","b":595,"c":1195,"kg":2.44,"p":280,"code":"260010010010021","pk":1,"ok":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนแซนดี้ขอบตรง 16x595x595","b":595,"c":595,"kg":2.44,"p":135,"code":"260010010010024","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนแซนดี้ขอบบังใบ 16x595x595","b":595,"c":595,"kg":2.44,"p":150,"code":"260010010010025","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนแซนดี้ขอบบังใบเล็ก 16x595x595","b":595,"c":595,"kg":2.44,"p":150,"code":"260010010010026","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนแซนดี้ขอบตรง 16x595x1195","b":595,"c":1195,"kg":2.44,"p":260,"code":"260010010010027","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนแซนดี้ขอบบังใบ 16x595x1195","b":595,"c":1195,"kg":2.44,"p":290,"code":"260010010010028","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนแซนดี้ขอบบังใบเล็ก 16x595x1195","b":595,"c":1195,"kg":2.44,"p":290,"code":"260010010010029","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนพินโฮลขอบตรง 16x595x595","b":595,"c":595,"kg":2.44,"p":135,"code":"260010010010030","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนพินโฮลขอบบังใบ 16x595x595","b":595,"c":595,"kg":2.44,"p":150,"code":"260010010010031","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนพินโฮลขอบบังใบเล็ก 16x595x595","b":595,"c":595,"kg":2.44,"p":150,"code":"260010010010032","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนพินโฮลขอบตรง 16x595x1195","b":595,"c":1195,"kg":2.44,"p":260,"code":"260010010010033","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนพินโฮลขอบบังใบ 16x595x1195","b":595,"c":1195,"kg":2.44,"p":290,"code":"260010010010034","pk":1},{"n":"แผ่นฝ้ายิปรอคไฟโบรโทนพินโฮลขอบบังใบเล็ก 16x595x1195","b":595,"c":1195,"kg":2.44,"p":290,"code":"260010010010023","pk":1}],"T_bolt":[{"n":"Expansion bolt 6mm","b":33,"c":null,"kg":0.01,"p":2,"code":"520080070000001","pk":1,"ok":1}],"T_ins":[{"n":"Glass wool 24k","b":1200,"c":15000,"kg":21.6,"p":3270,"code":"","pk":1},{"n":"Mineral wool 40k","b":600,"c":1200,"kg":1.44,"p":108,"code":"","pk":1},{"n":"Isover Mineral wool","b":600,"c":1200,"kg":0,"p":700,"code":"710088299000001","pk":1,"ok":1},{"n":"ISOVER Building Insulation 24K","b":1200,"c":15000,"kg":21.6,"p":1980,"code":"710088260000009","pk":1,"ok":1},{"n":"ISOVER Building Insulation 40K","b":1200,"c":10000,"kg":24,"p":2250,"code":"710088260000011","pk":1,"ok":1}]};
+const DATA = {"C_main":[{"n":"XL50","b":4000,"c":null,"kg":1.4,"p":115,"code":"520040020000005","pk":20,"ok":1},{"n":"ML50A","b":4000,"c":null,"kg":1.09,"p":98,"code":"520040020000004","pk":20,"ok":1},{"n":"SL40","b":4000,"c":null,"kg":0.77,"p":67,"code":"520040010000005","pk":20,"ok":1}],"C_sub":[{"n":"XL50","b":4000,"c":null,"kg":1.4,"p":115,"code":"520040020000005","pk":20,"ok":1},{"n":"ML50A","b":4000,"c":null,"kg":1.09,"p":98,"code":"520040020000004","pk":20,"ok":1},{"n":"SL40","b":4000,"c":null,"kg":0.77,"p":67,"code":"520040010000005","pk":20,"ok":1}],"C_clip":[{"n":"XL9","b":115,"c":45,"kg":0.18,"p":5.5,"code":"520080110000008","pk":100,"ok":1},{"n":"ML9A","b":90,"c":35,"kg":0.02,"p":3.75,"code":"520080110000007","pk":100,"ok":1},{"n":"SL9","b":80,"c":35,"kg":0.01,"p":1.75,"code":"520080110000002","pk":200,"ok":1}],"C_conn":[{"n":"XL3","b":90,"c":null,"kg":0.03,"p":8,"code":"520088250000001","pk":20,"ok":1},{"n":"ML3A","b":90,"c":null,"kg":0.03,"p":5.5,"code":"520088240000001","pk":40,"ok":1}],"C_hook":[{"n":"XL1","b":205,"c":26,"kg":0.08,"p":4,"code":"520088230000001","pk":40,"ok":1},{"n":"ML1A","b":200,"c":22,"kg":0.05,"p":4,"code":"520088220000001","pk":40,"ok":1},{"n":"ML1","b":200,"c":null,"kg":0.05,"p":4,"code":"520080120000001","pk":40,"ok":1},{"n":"ML75","b":190,"c":29.5,"kg":0.03,"p":12,"code":"520080130000001","pk":80,"ok":1}],"C_cleat":[{"n":"Soffit cleat","b":25,"c":25,"kg":0.018,"p":2.25,"code":"520080050000001","pk":100,"ok":1}],"C_joiner":[{"n":"Rod-Joiner","b":90,"c":19,"kg":0.009,"p":6,"code":"520080030000003","pk":100,"ok":1}],"C_rod":[{"n":"Steel rod 4mm","b":3000,"c":null,"kg":0.3,"p":20,"code":"520080010000001","pk":50,"ok":1}],"C_angle":[{"n":"GA1","b":2400,"c":null,"kg":0.43,"p":36,"code":"520040050000003","pk":10,"ok":1},{"n":"SA1","b":2400,"c":null,"kg":0.18,"p":22,"code":"520040070000001","pk":10,"ok":1}],"C_board":[{"n":"RG 9mm 1200x2400","b":2400,"c":1200,"kg":16.04,"p":238,"code":"100010020000005","pk":2,"ok":1},{"n":"RG 12mm 1200x2400","b":2400,"c":1200,"kg":23.04,"p":268,"code":"100010020000044","pk":2,"ok":1},{"n":"RG 15mm 1200x2400","b":2400,"c":1200,"kg":32,"p":379,"code":"100010020000070","pk":2,"ok":1},{"n":"RG 9mm Foil 1200x2400","b":2400,"c":1200,"kg":16.13,"p":352,"code":"100050020000001","pk":2,"ok":1},{"n":"Gyptone Quattro 41 12.5mm 1200x2400 4","b":2400,"c":1200,"kg":27.36,"p":1100,"code":"220010010000001","pk":2,"ok":1},{"n":"DU 13mm 1200x2400","b":2400,"c":1200,"kg":33.12,"p":495,"code":"100020021300001","pk":2,"ok":1},{"n":"Habito 12.5mm 1200x2400","b":2400,"c":1200,"kg":34.6,"p":804,"code":"100170020000002","pk":2,"ok":1},{"n":"M2TECH 9mm 1200x2400","b":2400,"c":1200,"kg":19,"p":368,"code":"100160020000009","pk":2,"ok":1},{"n":"Glasroc H 12.5mm 1200x2400","b":2400,"c":1200,"kg":30.24,"p":765,"code":"110110020000002","pk":2,"ok":1},{"n":"Glasroc X 9mm 1200x2400","b":2400,"c":1200,"kg":19.3,"p":780,"code":"100180020100002","pk":2,"ok":1},{"n":"Glasroc X 12.5mm 1200x2400","b":2400,"c":1200,"kg":30.24,"p":835,"code":"100180020100001","pk":2,"ok":1},{"n":"MR 9mm 1200x2400","b":2400,"c":1200,"kg":19.87,"p":352,"code":"100040020000002","pk":2,"ok":1},{"n":"MR 12mm 1200x2400","b":2400,"c":1200,"kg":25.52,"p":395,"code":"100040020000007","pk":2,"ok":1},{"n":"FS 12.7mm 1220x2440","b":2440,"c":1220,"kg":29.25,"p":446,"code":"100020020000015","pk":2,"ok":1},{"n":"FS 13mm 1200x2400","b":2400,"c":1200,"kg":29.25,"p":446,"code":"100020020000009","pk":2,"ok":1},{"n":"FS 15.9mm 1220x2440","b":2440,"c":1220,"kg":36.92,"p":500,"code":"100020020000027","pk":2,"ok":1},{"n":"FS 16mm 1200x2400","b":2400,"c":1200,"kg":36.92,"p":500,"code":"100020020000013","pk":2,"ok":1},{"n":"ThermaLine 59mm 1200x2400","b":2400,"c":1200,"kg":22.2,"p":1990,"code":"100090020000004","pk":2,"ok":1},{"n":"ThermaLine 44mm 1200x2400","b":2400,"c":1200,"kg":21.5,"p":1490,"code":"100090020000017","pk":2,"ok":1},{"n":"ThermaLine 29mm 1200x2400","b":2400,"c":1200,"kg":20.9,"p":1050,"code":"100090020000018","pk":2,"ok":1},{"n":"ThermaLine MR 59mm 1200x2400","b":2400,"c":1200,"kg":23.78,"p":2290,"code":"100090020000019","pk":2,"ok":1},{"n":"ThermaLine MR 29mm 1200x2400","b":2400,"c":1200,"kg":22.48,"p":1210,"code":"100090020000008","pk":2,"ok":1},{"n":"All-in Wall 16mm 1200x2400","b":2400,"c":1200,"kg":41.18,"p":532,"code":"100020021600001","pk":2,"ok":1},{"n":"X20 RG 9mm 1200x2400","b":2400,"c":1200,"kg":17.1,"p":294,"code":"100010020920001","pk":2,"ok":1},{"n":"MR 15mm 1200x2400","b":2400,"c":1200,"kg":34.651,"p":500,"code":"100040020000164","pk":2,"ok":1},{"n":"FS 15mm 1200x2400","b":2400,"c":1200,"kg":34.21,"p":500,"code":"100020020000012","pk":2,"ok":1},{"n":"X-Ray 12.5mm 600x2400","b":2400,"c":600,"kg":25.85,"p":2050,"code":"110180020000001","pk":2,"ok":1}],"C_bolt":[{"n":"Expansion bolt 6mm","b":33,"c":null,"kg":0.01,"p":2,"code":"520080070000001","pk":100,"ok":1}],"C_screwIn":[{"n":"Drywall screw 25mm","b":25,"c":null,"kg":1,"p":95,"code":"520080080000001","pk":1,"ok":1},{"n":"Drywall screw 38mm","b":38,"c":null,"kg":1,"p":115,"code":"520080080000002","pk":1,"ok":1},{"n":"Hartfix screw 38mm","b":38,"c":null,"kg":0,"p":600,"code":"520080080000012","pk":1,"ok":1},{"n":"Hartfix screw 45mm","b":45,"c":null,"kg":0,"p":680,"code":"520080080000013","pk":1,"ok":1},{"n":"Screw 75mm","b":75,"c":null,"kg":1,"p":115,"code":"520080080000005","pk":1,"ok":1}],"C_screwOut":[{"n":"Drywall screw 38mm","b":38,"c":null,"kg":1,"p":115,"code":"520080080000002","pk":1,"ok":1},{"n":"Screw 75mm","b":75,"c":null,"kg":1,"p":115,"code":"520080080000005","pk":1,"ok":1},{"n":"Hartfix screw 38mm","b":38,"c":null,"kg":0,"p":600,"code":"520080080000012","pk":500,"ok":1},{"n":"Hartfix screw 45mm","b":45,"c":null,"kg":0,"p":680,"code":"520080080000013","pk":500,"ok":1}],"C_wafer":[{"n":"Wafer head screw 13mm","b":13,"c":null,"kg":1,"p":320,"code":"520080080000004","pk":1,"ok":1}],"C_joint":[{"n":"Gyproc Jointing 60 (25 kg)","b":25,"c":null,"kg":26.06,"p":212,"code":"410010010100005","pk":1,"ok":1},{"n":"Gyproc Jointing 90 (25 kg)","b":25,"kg":26.06,"p":212,"code":"410010010500003","pk":1,"ok":1},{"n":"Gyproc Jointing Smooth (25 kg)","b":25,"kg":26.06,"p":212,"code":"410010010100006","pk":1,"ok":1},{"n":"Gyproc Jointing 60 (10 kg)","b":10,"kg":10.12,"p":105,"code":"410010010100004","pk":1,"ok":1}],"C_tape":[{"n":"Cotton tape","b":25,"c":null,"kg":0.75,"p":110,"code":"520080140000001","pk":1,"div":3,"ok":1},{"n":"Fiber mesh 5I","b":20,"c":null,"kg":0.6,"p":31.5,"code":"520080140000011","pk":1,"ok":1}],"C_ins":[{"n":"ISOVER Glass Wool 24 kg/m3 2Rolls/Pack 50x600x15000","b":1200,"c":15000,"kg":21.6,"p":1980,"code":"710088260000009","pk":1,"ok":1},{"n":"ISOVER Glass Wool 40 kg/m3 2Rolls/Pack 50x600x10000","b":1200,"c":10000,"kg":24,"p":2250,"code":"710088260000011","pk":1,"ok":1},{"n":"ISOVER Rockinsul Stonewool 40kg/m3 6Slabs/Pack 50x600x1200","b":3600,"c":1200,"kg":8.64,"p":700,"code":"710088299000001","pk":1,"ok":1},{"n":"ISOVER Rockinsul Stonewool 60kg/m3 6Slabs/Pack 50x600x1200","b":3600,"c":1200,"kg":12.96,"p":900,"code":"710088299000002","pk":1,"ok":1},{"n":"ISOVER Rockinsul Stonewool 80kg/m3 6Slabs/Pack 50x600x1200","b":3600,"c":1200,"kg":17.28,"p":1080,"code":"710088299000003","pk":1,"ok":1}],"T_main":[{"n":"GypFrame Grid 32M24 3600","b":3600,"c":null,"kg":1.25,"p":108,"code":"530010010100001","pk":1,"ok":1},{"n":"GypFrame Grid 32M24 3630","b":3630,"c":null,"kg":1.28,"p":108,"code":"530010010100002","pk":1,"ok":1},{"n":"GypFrame Grid 38M24 3600","b":3600,"c":null,"kg":1.48,"p":126,"code":"530020020100001","pk":1,"ok":1},{"n":"GypFrame Grid 38M24 3630","b":3630,"c":null,"kg":1.52,"p":126,"code":"530020020100002","pk":1,"ok":1},{"n":"GypFrame Grid 38M15 3600","b":3600,"c":null,"kg":0.85,"p":145,"code":"530050050100001","pk":1,"ok":1}],"T_c600":[{"n":"GypFrame Grid 32C24 600","b":600,"c":null,"kg":0.21,"p":18.5,"code":"530010010200001","pk":1,"ok":1},{"n":"GypFrame Grid 32C24 605","b":605,"c":null,"kg":0.22,"p":18.5,"code":"530010010200002","pk":1,"ok":1},{"n":"GypFrame Grid 38C24 600","b":600,"c":null,"kg":0.25,"p":21,"code":"530020020200001","pk":1,"ok":1},{"n":"GypFrame Grid 38C24 605","b":605,"c":null,"kg":0.26,"p":21,"code":"530020020200002","pk":1,"ok":1},{"n":"GypFrame Grid 38C15 600","b":600,"c":null,"kg":0.13,"p":23,"code":"530050050200001","pk":1,"ok":1}],"T_c1200":[{"n":"GypFrame Grid 32C24 1200","b":1200,"c":null,"kg":0.41,"p":37,"code":"530010010200003","pk":1,"ok":1},{"n":"GypFrame Grid 32C24 1210","b":1210,"c":null,"kg":0.42,"p":37,"code":"530010010200004","pk":1,"ok":1},{"n":"GypFrame Grid 38C24 1200","b":1200,"c":null,"kg":0.49,"p":42,"code":"530020020200003","pk":1,"ok":1},{"n":"GypFrame Grid 38C24 1210","b":1210,"c":null,"kg":0.5,"p":42,"code":"530020020200004","pk":1,"ok":1},{"n":"GypFrame Grid 38C15 1200","b":1200,"c":null,"kg":0.25,"p":45,"code":"530050050200002","pk":1,"ok":1}],"T_hook":[{"n":"T-Bar suspension hook","b":200,"c":4,"kg":0.02,"p":2.5,"code":"520080040000001","pk":1,"ok":1}],"T_cleat":[{"n":"Soffit cleat","b":25,"c":25,"kg":0.018,"p":2.25,"code":"520080050000001","pk":1,"ok":1}],"T_joiner":[{"n":"Rod-Joiner","b":90,"c":19,"kg":0.009,"p":6,"code":"520080030000003","pk":1,"ok":1}],"T_rod":[{"n":"Steel rod 4mm","b":3000,"c":null,"kg":0.3,"p":20,"code":"520080010000001","pk":1,"ok":1}],"T_angle":[{"n":"Grid wall angle 24","b":3600,"c":null,"kg":0.73,"p":85,"code":"530010010300001","pk":1,"ok":1}],"T_board":[{"n":"9mm RG 595","b":595,"c":595,"kg":1.98,"p":30,"code":"100010010000018","pk":1,"ok":1},{"n":"9mm RG 600","b":600,"c":600,"kg":2.02,"p":30,"code":"100010010000022","pk":1,"ok":1},{"n":"9mm RG 1195","b":1195,"c":595,"kg":3.98,"p":61,"code":"100010010000021","pk":1,"ok":1},{"n":"9mm RG 1200","b":1200,"c":600,"kg":4.03,"p":61,"code":"100010010000023","pk":1,"ok":1},{"n":"12mm RG 595","b":595,"c":595,"kg":2.83,"p":36.5,"code":"100010010000061","pk":1,"ok":1},{"n":"12mm RG 600","b":600,"c":600,"kg":2.88,"p":36.5,"code":"100010010000066","pk":1,"ok":1},{"n":"12mm RG 1200","b":1200,"c":600,"kg":5.76,"p":73,"code":"100010010000067","pk":1,"ok":1},{"n":"9mm MR 595","b":595,"c":595,"kg":2.46,"p":45,"code":"100040010000003","pk":1,"ok":1},{"n":"9mm MR 600","b":600,"c":600,"kg":2.5,"p":45,"code":"100040010000006","pk":1,"ok":1},{"n":"9mm MR 1200","b":1200,"c":600,"kg":5,"p":89,"code":"100040010000007","pk":1,"ok":1},{"n":"12mm MR 595","b":595,"c":595,"kg":3.16,"p":53,"code":"100040010000014","pk":1,"ok":1},{"n":"12mm MR 1200","b":1200,"c":600,"kg":6.41,"p":106,"code":"100040010000018","pk":1,"ok":1},{"n":"9mm FB 1200","b":1200,"c":600,"kg":4.03,"p":89,"code":"100050010000008","pk":1,"ok":1},{"n":"CasoRoc Regular 9mm 595","b":595,"c":595,"kg":1.98,"p":35,"code":"210010160900001","pk":1,"ok":1},{"n":"CasoRoc Regular 9mm 600","b":600,"c":600,"kg":2.02,"p":35,"code":"210010160900002","pk":1,"ok":1},{"n":"CasoRoc Regular 9mm 1195","b":595,"c":1195,"kg":3.98,"p":70,"code":"210010160900004","pk":1,"ok":1},{"n":"CasoRoc Regular 9mm 1200","b":600,"c":1200,"kg":4.03,"p":70,"code":"210010160900003","pk":1,"ok":1},{"n":"CasoRoc Regular 12mm 595","b":595,"c":595,"kg":2.83,"p":40,"code":"210010161200003","pk":1,"ok":1},{"n":"CasoRoc Regular 12mm 600","b":600,"c":600,"kg":2.88,"p":50,"code":"210010161200005","pk":1,"ok":1},{"n":"CasoRoc Regular 12mm 1195","b":595,"c":1195,"kg":5.69,"p":79,"code":"210010161200001","pk":1,"ok":1},{"n":"CasoRoc Regular 12mm 1200","b":600,"c":1200,"kg":5.76,"p":79,"code":"210010161200002","pk":1,"ok":1},{"n":"CasoRoc MR 9mm 595","b":595,"c":595,"kg":2.46,"p":46,"code":"210020160900001","pk":1,"ok":1},{"n":"CasoRoc MR 9mm 1195","b":595,"c":1195,"kg":4.92,"p":92,"code":"210020160900005","pk":1,"ok":1},{"n":"CasoRoc MR 12mm 595","b":595,"c":595,"kg":3.31,"p":57,"code":"210020161200003","pk":1,"ok":1},{"n":"CasoRoc MR 12mm 1195","b":595,"c":1195,"kg":6.5,"p":111,"code":"210020161200001","pk":1,"ok":1},{"n":"CasoRoc MR 12mm 1200","b":600,"c":1200,"kg":6.5,"p":111,"code":"210020161200002","pk":1,"ok":1},{"n":"CasoRoc Foil Backed 9mm 595","b":595,"c":595,"kg":1.98,"p":46,"code":"210030160900002","pk":1,"ok":1},{"n":"CasoRoc Foil Backed 9mm 1200","b":600,"c":1200,"kg":4.03,"p":92,"code":"210030160900001","pk":1,"ok":1},{"n":"CasoMOON 9mm 595","b":595,"c":595,"kg":1.98,"p":45,"code":"210010110900001","pk":1,"ok":1},{"n":"CasoMOON 9mm 600","b":600,"c":600,"kg":2.02,"p":45,"code":"210010110900002","pk":1,"ok":1},{"n":"CasoMOON 12mm 1200","b":600,"c":1200,"kg":5.76,"p":99,"code":"210010111200002","pk":1,"ok":1},{"n":"ProClean Color 8mm Crystal White 600","b":600,"c":600,"kg":1.91,"p":30,"code":"150010120000011","pk":1,"ok":1},{"n":"ProClean Color 8mm Snow white 600","b":600,"c":600,"kg":1.91,"p":26,"code":"150010120000020","pk":1,"ok":1},{"n":"ProClean Design 8mm เศรษฐีสี่ทิศ 600","b":600,"c":600,"kg":1.86,"p":32,"code":"150010120000072","pk":1,"ok":1},{"n":"ProClean Design 8mm Daisy (เสน่ห์เดซี่) 600","b":600,"c":600,"kg":1.86,"p":32,"code":"150010120000071","pk":1,"ok":1},{"n":"ProClean Design 8mm Water Lily 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000052","pk":1,"ok":1},{"n":"ProClean Design 8mm Pink Lobe 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000054","pk":1,"ok":1},{"n":"ProClean Design 8mm Green Flora 600","b":600,"c":600,"kg":1.91,"p":32,"code":"150010120000055","pk":1,"ok":1},{"n":"CasoClean 12mm 595 Reveal","b":595,"c":595,"kg":3.04,"p":100,"code":"150010130000001","pk":1,"ok":1},{"n":"Gyprex Plain white 9mm 595","b":595,"c":595,"kg":1.98,"p":65,"code":"150010030000041","pk":1,"ok":1},{"n":"Gyprex Plain white 9mm 600","b":600,"c":600,"kg":2.02,"p":65,"code":"150010030000042","pk":1,"ok":1},{"n":"Gyprex Plain white 12mm 1195","b":595,"c":1195,"kg":5.69,"p":139,"code":"150010030000043","pk":1,"ok":1},{"n":"Gyprex Plain white 12mm 1200","b":600,"c":1200,"kg":5.76,"p":139,"code":"150010030000044","pk":1,"ok":1},{"n":"ThermaTile 59mm 600","b":600,"c":600,"kg":2.48,"p":220,"code":"150010140000002","pk":1,"ok":1},{"n":"ThermaTile 29mm 600","b":600,"c":600,"kg":2.23,"p":120,"code":"150010140000005","pk":1,"ok":1},{"n":"Gyptone Activ'Air Point 11 10mm 600","b":600,"c":600,"kg":2.24,"p":180,"code":"220010010000009","pk":1,"ok":1},{"n":"Gyptone Activ'Air Point 11 10mm 600 Reveal","b":600,"c":600,"kg":2.24,"p":230,"code":"220010040000002","pk":1,"ok":1},{"n":"Gyptone Activ'Air Quarttro 20 10mm 600","b":600,"c":600,"kg":2.24,"p":180,"code":"220010010000008","pk":1,"ok":1},{"n":"Gyptone Activ'Air Quarttro 20 10mm 600 Reveal","b":600,"c":600,"kg":2.24,"p":230,"code":"220060040012503","pk":1,"ok":1},{"n":"Eurocoustic 12mm 595","b":595,"c":595,"kg":0.41,"p":125,"code":"250400010000001","pk":1,"ok":1},{"n":"Eurocoustic 12mm 1195","b":595,"c":1195,"kg":0.82,"p":250,"code":"250400010000004","pk":1,"ok":1},{"n":"Eurocoustic 15mm 595","b":595,"c":595,"kg":0.459,"p":140,"code":"250400010000002","pk":1,"ok":1},{"n":"Eurocoustic 15mm 1195","b":595,"c":1195,"kg":1.019,"p":280,"code":"250400010000005","pk":1,"ok":1},{"n":"Fibrotone Fine Fissure 16mm 595","b":595,"c":595,"kg":1.22,"p":100,"code":"260010010010018","pk":1,"ok":1},{"n":"Fibrotone Fine Fissure 16mm 595 Reveal","b":595,"c":595,"kg":1.22,"p":140,"code":"260010010010019","pk":1,"ok":1},{"n":"Fibrotone Fine Fissure 16mm 1195","b":595,"c":1195,"kg":2.44,"p":200,"code":"260010010010020","pk":1,"ok":1},{"n":"Fibrotone Fine Fissure 16mm 1195 Reveal","b":595,"c":1195,"kg":2.44,"p":280,"code":"260010010010021","pk":1,"ok":1}],"T_bolt":[{"n":"Expansion bolt 6mm","b":33,"c":null,"kg":0.01,"p":2,"code":"520080070000001","pk":1,"ok":1}],"T_ins":[{"n":"Isover Mineral wool","b":600,"c":1200,"kg":0,"p":700,"code":"710088299000001","pk":1,"ok":1},{"n":"ISOVER Building Insulation 24K","b":1200,"c":15000,"kg":21.6,"p":1980,"code":"710088260000009","pk":1,"ok":1},{"n":"ISOVER Building Insulation 40K","b":1200,"c":10000,"kg":24,"p":2250,"code":"710088260000011","pk":1,"ok":1}]};
 
 /* ---------------- calculation engine (no DOM) ---------------- */
-const up = x => Math.ceil(x - 1e-9);            // Excel ROUNDUP(x,0) for positive numbers
+const up = x => Math.ceil(x - 1e-9) || 0;           // Excel ROUNDUP(x,0) for positive numbers
 const byName = (list, n) => list.find(p => p.n === n) || list[0];
 const unitFor = (row, p) => {
   if (row.unitFn) return row.unitFn(p);
@@ -205,7 +333,7 @@ DATA.T_ins.forEach(p => { if (p.n === 'Isover Mineral wool') p.div = 6; });
 const DEFS = {
   conceal: {
     name: 'ฝ้าฉาบเรียบ',
-    defaults: { mode:'wl', W:56.12, L:65, A:100, d:0.5, waste:5, sub:0.4, main:1.2, hang:1.2, layers:1 },
+    defaults: { mode:'area', W:56.12, L:65, A:100, d:0.5, waste:5, sub:0.4, main:1.2, hang:1.2, layers:1 },
     rows: [
       { id:'main',  label:'โครงคร่าวหลัก', list:'C_main',  def:'ML50A', unit:'เส้น',
         q:(c,p)=> (up((c.W-0.6)/c.main)+1) * c.L/(p.b/1000) * c.f },
@@ -215,8 +343,6 @@ const DEFS = {
         q:(c,p)=> up(2*(c.W+c.L)/(p.b/1000)) * c.f },
       { id:'wafer', label:'สกรูยิงเหล็ก',  list:'C_wafer', def:'Wafer head screw 13mm', unit:'กก.',
         q:(c)=> (c.L/c.sub)*(c.W/4)*2*0.94/1000 * c.f },
-      { id:'conn',  label:'ตัวต่อโครง',    list:'C_conn',  def:'ML3A', unit:'ชิ้น',
-        q:(c)=> (up(up(c.W/c.main)*c.L/4) + up(up(c.L/c.sub)*c.W/4)) * c.f },
       { id:'hook',  label:'ชุดหิ้วโครง',   list:'C_hook',  def:'ML1A', unit:'ชิ้น',
         q:(c)=> up(c.A/(c.hang*c.hang)) * c.f },
       { id:'cleat', label:'ฉากเหล็กสองรู', list:'C_cleat', def:'Soffit cleat', unit:'ชิ้น',
@@ -241,13 +367,15 @@ const DEFS = {
       { id:'tape',  label:'เทปปิดรอยต่อ', list:'C_tape', def:'Cotton tape', unitFn:p=> p.div?'แพ็ค (3 ม้วน)':'ม้วน',
         q:(c,p,ctx)=> { const b = ctx.board; const one = up(c.A/(b.b/1000*b.c/1000))*c.f;
                         return up(((b.b+b.c)/1000*2*one/2)/p.b) * c.f / (p.div||1); } },
+      { id:'conn',  label:'ตัวต่อโครง',    list:'C_conn',  def:'ML3A', unit:'ชิ้น', off:true,
+        q:(c)=> (up(up(c.W/c.main)*c.L/4) + up(up(c.L/c.sub)*c.W/4)) * c.f },
       { id:'ins',   label:'ฉนวน',          list:'C_ins',  def:'ISOVER Glass Wool 24 kg/m3 2Rolls/Pack 50x600x15000', off:true, unitFn:insUnit,
         q:(c,p)=> c.A/(p.b/1000*p.c/1000) * c.f },
     ]
   },
   tbar: {
     name: 'ฝ้าทีบาร์',
-    defaults: { mode:'wl', W:32.8, L:47.25, A:100, d:0.5, waste:5 },
+    defaults: { mode:'area', W:32.8, L:47.25, A:100, d:0.5, waste:5 },
     rows: [
       { id:'main',  label:'โครงคร่าวหลัก (Main tee)', list:'T_main', def:'GypFrame Grid 32M24 3600', unit:'เส้น',
         q:(c,p)=> up(c.W/1.2*c.L/(p.b/1000)) * c.f },
@@ -284,16 +412,16 @@ function compute(cat, st){
               sub:+i.sub||0.4, main:+i.main||1.2, hang:+i.hang||1.2, layers: +i.layers===2?2:1 };
   const ctx = {};
   const boardRow = def.rows.find(r=>r.id==='board');
-  ctx.board = byName(DATA[boardRow.list], (st.rows.board||{}).sel || boardRow.def);
+  ctx.board = DATA[boardRow.list].find(x => x.n === (st.rows.board||{}).sel) || byName(DATA[boardRow.list], boardRow.def);
   const out = [];
   for (const r of def.rows){
     if (r.onlyLayers2 && c.layers !== 2) continue;
     const rs = st.rows[r.id] || {};
     const list = DATA[r.list];
-    const p = byName(list, rs.sel || r.def);
+    const p = list.find(x => x.n === rs.sel) || byName(list, r.def);
     let on = rs.on !== undefined ? rs.on : !r.off;
     let raw = c.A > 0 ? r.q(c, p, ctx) : 0;
-    if (!isFinite(raw) || raw < 0) raw = 0;
+    if (!isFinite(raw) || raw <= 0) raw = 0;
     const pk = p.pk > 1 ? p.pk : 1;
     const order = pk > 1 ? up(raw/pk)*pk : up(raw);
     const price = rs.price !== undefined && rs.price !== '' ? +rs.price : p.p;
@@ -316,6 +444,7 @@ if (typeof document !== 'undefined') (function(){
     tbar:{ inputs:{...DEFS.tbar.defaults}, rows:{} } });
   let S = fresh();
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.conceal && s.tbar) S = s; } catch(e){}
+  if (!S.areaFirst){ S.conceal.inputs.mode = 'area'; S.tbar.inputs.mode = 'area'; S.areaFirst = 1; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
 
   const nf = (x,d=2) => x.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -333,7 +462,7 @@ if (typeof document !== 'undefined') (function(){
   function fieldHTML([k,label,u], v){
     if (u==='sel') return `<div class="field"><label for="f-${k}">${label}</label><div class="inp"><select id="f-${k}" data-k="${k}">
       <option value="1"${+v!==2?' selected':''}>1 ชั้น</option><option value="2"${+v===2?' selected':''}>2 ชั้น</option></select></div></div>`;
-    return `<div class="field" data-f="${k}"><label for="f-${k}">${label}</label><div class="inp"><input id="f-${k}" data-k="${k}" type="number" step="any" min="0" inputmode="decimal" value="${v}"><span>${u}</span></div></div>`;
+    return `<div class="field" data-f="${k}"><label for="f-${k}">${label}</label><div class="inp"><input id="f-${k}" data-k="${k}" type="number" step="any" min="0" inputmode="decimal" value="${v}" placeholder="0"><span>${u}</span></div></div>`;
   }
   function renderFields(){
     const t = S.tab, st = S[t], i = st.inputs;
@@ -364,9 +493,9 @@ if (typeof document !== 'undefined') (function(){
       const priceVal = (st.rows[x.r.id]||{}).price;
       return `<tr class="${x.on?'':'off'}" data-id="${x.r.id}">
         <td class="c-on"><input type="checkbox" data-a="on" ${x.on?'checked':''} aria-label="ใช้ ${esc(x.r.label)}"></td>
-        <td class="c-item"><span class="item">${esc(x.r.label)}</span><span class="code">${x.p.code?esc(x.p.code):'ยังไม่มีรหัสสินค้า'}</span>${x.p.ok?'':'<span class="stale">ไม่อยู่ใน Price List 2026 · ราคาเดิม</span>'}</td>
+        <td class="c-item"><span class="item">${esc(x.r.label)}</span><span class="code">${x.p.code?esc(x.p.code):'ยังไม่มีรหัสสินค้า'}</span></td>
         <td class="c-sel"><select data-a="sel" aria-label="สินค้า ${esc(x.r.label)}">${opts}</select></td>
-        <td class="n c-q" data-l="ปริมาณคำนวณ"><span class="qty">${nf(x.raw)}</span><span class="unit">${x.unit}</span></td>
+        <td class="n c-q" data-l="คำนวณได้"><span class="qty">${nf(x.raw)}</span><span class="unit">${x.unit}</span></td>
         <td class="n c-per" data-l="ต่อ ตร.ม."><span class="per">${nf(x.per,3)}</span></td>
         <td class="n c-o" data-l="จำนวนสั่ง"><span class="qty">${ni(x.order)}</span><span class="unit">${x.unit}</span>${x.packs?`<span class="pk">${ni(x.packs)} แพ็ค × ${x.pk}</span>`:''}</td>
         <td class="n c-pr" data-l="ราคา/หน่วย"><input class="num" type="number" min="0" step="any" inputmode="decimal" data-a="price" value="${priceVal!==undefined&&priceVal!==''?priceVal:x.p.p}" aria-label="ราคา ${esc(x.r.label)}"></td>
@@ -382,7 +511,9 @@ if (typeof document !== 'undefined') (function(){
     $('#s-per').innerHTML = `${nf(res.perM2)}<em>บาท</em>`;
     $('#s-kg').innerHTML = `${ni(res.kg)}<em>กก.</em>`;
     $('#f-total').textContent = nf(res.total) + ' บาท';
-    $('#notes').innerHTML = `<p>ปริมาณคำนวณรวมเผื่อ ${+S[S.tab].inputs.waste||0}% แล้ว · จำนวนสั่งปัดขึ้นเป็นจำนวนเต็ม${S.tab==='conceal'?' และปัดตามขนาดแพ็ค':''} · ราคาตั้งตาม Gyproc Price List 2026 (ยังไม่รวมค่าขนส่ง) แก้ราคาแต่ละแถวได้</p>
+    $('#m-total').textContent = nf(res.total) + ' บาท';
+    $('#m-per').textContent = `${nf(res.c.A)} ตร.ม. · ${nf(res.perM2)} บาท/ตร.ม.`;
+    $('#notes').innerHTML = `<p>ปริมาณคำนวณรวมเผื่อ ${+S[S.tab].inputs.waste||0}% แล้ว · จำนวนสั่งปัดขึ้นเป็นจำนวนเต็ม${S.tab==='conceal'?' และปัดตามขนาดแพ็ค':''} · รายการสินค้าและราคาตาม Gyproc Price List 2026 (ยังไม่รวมค่าขนส่ง) แก้ราคาแต่ละแถวได้</p>
       <p>ค่าประมาณการใช้สำหรับผลิตภัณฑ์ของ บ.ไทยผลิตภัณฑ์ยิบซั่ม จำกัด (มหาชน) เท่านั้น เป็นค่าโดยประมาณ หากต้องการละเอียดให้ถอดจากแบบก่อสร้างจริง</p>`;
     drawPlan(res);
   }
@@ -395,7 +526,9 @@ if (typeof document !== 'undefined') (function(){
     cv.width = w*dpr; cv.height = h*dpr;
     const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
     const cs = getComputedStyle(document.documentElement), col = n => cs.getPropertyValue(n).trim();
-    const {W,L} = res.c; if (!(W>0&&L>0)) return;
+    const {W,L} = res.c;
+    if (!(W>0&&L>0)){ g.fillStyle = col('--muted'); g.font = '14px "IBM Plex Sans Thai", sans-serif'; g.textAlign = 'center';
+      g.fillText('ใส่พื้นที่เพื่อดูผังโครง', w/2, h/2+5); $('#legend').innerHTML = ''; return; }
     const pad = 22, s = Math.min((w-pad*2)/L, (h-pad*2)/W), rw = L*s, rh = W*s, x0 = (w-rw)/2, y0 = (h-rh)/2;
     const lines = (step, horiz, color, width) => {
       if (step*s < 1.6) { g.fillStyle = color; g.globalAlpha = .25; g.fillRect(x0,y0,rw,rh); g.globalAlpha = 1; return; }
@@ -453,6 +586,16 @@ if (typeof document !== 'undefined') (function(){
     if (a==='on') rs.on = e.target.checked;
     if (a==='sel'){
       rs.sel = e.target.value; delete rs.price;
+      if (S.tab==='conceal' && tr.dataset.id==='main' && DATA.C_sub.some(p=>p.n===rs.sel)){
+        const sub = rowState('sub'); sub.sel = rs.sel; delete sub.price;
+      }
+      if (S.tab==='tbar' && tr.dataset.id==='main'){
+        // same series and module: 32M24 3600 -> 32C24 1200 / 600, 3630 -> 1210 / 605
+        const k = DATA.T_main.findIndex(p=>p.n===rs.sel);
+        for (const [id, list] of [['c1200', DATA.T_c1200], ['c600', DATA.T_c600]]){
+          if (k >= 0 && list[k]){ const r = rowState(id); r.sel = list[k].n; delete r.price; }
+        }
+      }
       if (S.tab==='tbar' && tr.dataset.id==='board'){
         const p = byName(DATA.T_board, rs.sel); rowState('c600').on = Math.max(p.b,p.c) < 700;
       }
@@ -466,27 +609,96 @@ if (typeof document !== 'undefined') (function(){
     tr.querySelector('.tot').textContent = x.on ? nf(x.total) : '–';
     updateSummary(res); save();
   });
-  $('#disc-apply').addEventListener('click', ()=>{
-    const v = $('#disc-all').value || 0;
-    DEFS[S.tab].rows.forEach(r=> rowState(r.id).disc = v); refresh(); flash(`ใส่ส่วนลด ${v}% ทุกแถวแล้ว`);
-  });
   $('#reset').addEventListener('click', ()=>{
-    S[S.tab] = { inputs:{...DEFS[S.tab].defaults}, rows:{} }; renderFields(); refresh(); flash('คืนค่าเริ่มต้นแล้ว');
+    const b = $('#reset');
+    if (!b.dataset.arm){
+      b.dataset.arm = '1'; b.textContent = 'กดอีกครั้งเพื่อยืนยัน';
+      clearTimeout(b._t); b._t = setTimeout(()=>{ delete b.dataset.arm; b.textContent = 'ล้างข้อมูล'; }, 3000);
+      return;
+    }
+    clearTimeout(b._t); delete b.dataset.arm; b.textContent = 'ล้างข้อมูล';
+    for (const t of ['conceal','tbar']){
+      const d = DEFS[t].defaults;
+      S[t] = { inputs:{...d, mode:'area', W:'', L:'', A:''}, rows:{} };
+    }
+    S.vat = false;
+    renderFields(); refresh(); flash('ล้างข้อมูลแล้ว ใส่ขนาดพื้นที่ใหม่ได้เลย');
+    $('#f-A')?.focus();
   });
   let tId; function flash(m){ $('#toast').textContent = m; clearTimeout(tId); tId = setTimeout(()=>$('#toast').textContent='', 2500); }
 
-  $('#copy').addEventListener('click', ()=>{
+  /* ---------- summary sheet ---------- */
+  const today = () => new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+  function summaryData(){
     const res = compute(S.tab, S[S.tab]), i = S[S.tab].inputs;
-    const head = [`ใบประมาณการใช้วัสดุ — ${DEFS[S.tab].name}`,
-      `พื้นที่ ${nf(res.c.A)} ตร.ม.${i.mode!=='area'?` (${nf(res.c.W)} × ${nf(res.c.L)} ม.)`:''} · เผื่อ ${+i.waste||0}%`, '',
-      ['รหัสสินค้า','รายการ','สินค้า','ปริมาณคำนวณ','จำนวนสั่ง','หน่วย','ราคา/หน่วย','ส่วนลด %','รวม (บาท)'].join('\t')];
-    const body = res.lines.filter(x=>x.on).map(x=>[x.p.code, x.r.label, x.p.n, x.raw.toFixed(2), x.order, x.unit, x.price, x.disc, x.total.toFixed(2)].join('\t'));
-    const txt = head.concat(body, ['', `รวมทั้งสิ้น\t\t\t\t\t\t\t\t${res.total.toFixed(2)}`, `ราคาต่อ ตร.ม.\t\t\t\t\t\t\t\t${res.perM2.toFixed(2)}`]).join('\n');
-    const done = () => flash('คัดลอกแล้ว วางใน Excel หรือ LINE ได้เลย');
-    const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch(e){ flash('คัดลอกไม่ได้ ลองกดค้างเพื่อเลือกข้อความ'); } ta.remove(); };
-    try { navigator.clipboard.writeText(txt).then(done, fallback); } catch(e){ fallback(); }
+    const lines = res.lines.filter(x=>x.on && x.order>0);
+    const gross = lines.reduce((s,x)=>s+x.price*x.order,0);
+    const net = res.total, disc = gross-net, vat = S.vat ? net*0.07 : 0;
+    const spec = [['พื้นที่', nf(res.c.A)+' ตร.ม.']];
+    if (i.mode!=='area') spec.push(['ขนาด', `${nf(res.c.W)} × ${nf(res.c.L)} ม.`]);
+    spec.push(['เผื่อเศษ', (+i.waste||0)+'%'], ['ระยะห้อยลวด', nf(res.c.d)+' ม.']);
+    if (S.tab==='conceal') spec.push(['โครงซอย/หลัก/แขวน', `@${res.c.sub} / ${res.c.main} / ${res.c.hang} ม.`], ['แผ่น', res.c.layers+' ชั้น']);
+    return { res, lines, gross, disc, net, vat, grand: net+vat, spec };
+  }
+  function renderSummary(){
+    const D = summaryData();
+    $('#sh-kind').textContent = DEFS[S.tab].name;
+    $('#sh-date').textContent = 'วันที่ ' + today();
+    $('#sh-spec').innerHTML = D.spec.map(([k,v])=>`<span>${k} <b>${esc(v)}</b></span>`).join('');
+    $('#sh-rows').innerHTML = D.lines.length ? D.lines.map((x,k)=>`<tr>
+      <td class="no">${k+1}</td>
+      <td class="cd">${esc(x.p.code||'–')}</td>
+      <td class="nm"><b>${esc(x.p.n)}</b><span>${esc(x.r.label)}</span><span class="sm">${esc(x.p.code||'')}</span></td>
+      <td class="n q">${ni(x.order)} ${x.unit}${x.packs?`<span class="sm" style="display:block">${ni(x.packs)} แพ็ค</span>`:''}<span class="sm">@ ${nf(x.price)}${x.disc?` −${x.disc}%`:''}</span></td>
+      <td class="n c-pr">${nf(x.price)}</td>
+      <td class="n c-dc">${x.disc?x.disc+'%':'–'}</td>
+      <td class="n">${nf(x.price*x.order*(1-x.disc/100))}</td></tr>`).join('')
+      : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">ยังไม่มีรายการ ใส่ขนาดพื้นที่และติ๊กรายการที่ใช้ก่อน</td></tr>`;
+    let t = `<tr><td>รวมราคาสินค้า (${D.lines.length} รายการ)</td><td>${nf(D.gross)}</td></tr>`;
+    if (D.disc>0.005) t += `<tr><td>ส่วนลด</td><td>−${nf(D.disc)}</td></tr>`;
+    if (S.vat) t += `<tr><td>ยอดหลังส่วนลด</td><td>${nf(D.net)}</td></tr><tr><td>VAT 7%</td><td>${nf(D.vat)}</td></tr>`;
+    t += `<tr class="grand"><td>${S.vat?'ยอดรวมทั้งสิ้น':'ยอดสุทธิ'}</td><td>${nf(D.grand)} บาท</td></tr>`;
+    t += `<tr class="sub"><td>ราคาต่อ ตร.ม.</td><td>${nf(D.res.c.A?D.grand/D.res.c.A:0)} บาท</td></tr>`;
+    t += `<tr class="sub"><td>น้ำหนักรวมโดยประมาณ</td><td>${ni(D.res.kg)} กก.</td></tr>`;
+    $('#sh-tots').innerHTML = t;
+  }
+  let lastFocus;
+  function openSummary(){
+    lastFocus = document.activeElement;
+    $('#sh-vat').checked = !!S.vat;
+    renderSummary(); $('#sum').hidden = false; document.body.style.overflow = 'hidden';
+    $('#sum').scrollTop = 0; $('#sum-close').focus();
+  }
+  function closeSummary(){ $('#sum').hidden = true; document.body.style.overflow = ''; lastFocus?.focus?.(); }
+  $('#open-sum').addEventListener('click', openSummary);
+  $('#m-sum').addEventListener('click', openSummary);
+  $('#sum-close').addEventListener('click', closeSummary);
+  $('#sum').addEventListener('click', e=>{ if (e.target.id==='sum') closeSummary(); });
+  document.addEventListener('keydown', e=>{ if (e.key==='Escape' && !$('#sum').hidden) closeSummary(); });
+  $('#sh-vat').addEventListener('change', e=>{ S.vat = e.target.checked; save(); renderSummary(); });
+  let inFrame = true; try { inFrame = window.self !== window.top; } catch(e){}
+  $('#sum-print').hidden = inFrame;
+  $('#sum-print').addEventListener('click', ()=>{ try { window.print(); } catch(e){} });
+  let sId; const sflash = m => { $('#sum-toast').textContent = m; clearTimeout(sId); sId = setTimeout(()=>$('#sum-toast').textContent='', 2500); };
+  $('#sum-copy').addEventListener('click', ()=>{
+    const D = summaryData(), r2 = x => x.toFixed(2);
+    const L = [`สรุปวัสดุและราคา — ${DEFS[S.tab].name}`];
+    L.push(`วันที่ ${today()}`, D.spec.map(([k,v])=>`${k} ${v}`).join(' · '), '',
+      ['ลำดับ','รหัสสินค้า','รายการ','จำนวน','หน่วย','ราคา/หน่วย','ส่วนลด %','จำนวนเงิน'].join('\t'));
+    D.lines.forEach((x,k)=> L.push([k+1, x.p.code, x.p.n, x.order, x.unit, x.price, x.disc, r2(x.price*x.order*(1-x.disc/100))].join('\t')));
+    const T = (a,b) => L.push(`${a}\t\t\t\t\t\t\t${b}`);
+    L.push(''); T('รวมราคาสินค้า', r2(D.gross));
+    if (D.disc>0.005) T('ส่วนลด', '-'+r2(D.disc));
+    if (S.vat){ T('ยอดหลังส่วนลด', r2(D.net)); T('VAT 7%', r2(D.vat)); }
+    T(S.vat?'ยอดรวมทั้งสิ้น':'ยอดสุทธิ', r2(D.grand));
+    T('ราคาต่อ ตร.ม.', r2(D.res.c.A?D.grand/D.res.c.A:0));
+    L.push('', 'ราคาตาม Gyproc Price List 2026 ยังไม่รวมค่าขนส่ง');
+    const txt = L.join('\n'), ok = () => sflash('คัดลอกแล้ว');
+    const fb = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch(e){ sflash('คัดลอกไม่ได้'); } ta.remove(); };
+    try { navigator.clipboard.writeText(txt).then(ok, fb); } catch(e){ fb(); }
   });
+
   window.addEventListener('resize', ()=> drawPlan(compute(S.tab, S[S.tab])));
   if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', ()=> drawPlan(compute(S.tab, S[S.tab])));
   setTab(S.tab);
